@@ -1,0 +1,8 @@
+def _resolve_engine_device(requested: str) -> torch.device:
+    if requested == "cpu":
+        return torch.device("cpu")
+    if requested == "mps" and torch.backends.mps.is_available():
+        return torch.device("mps")
+    if requested == "cuda" and torch.cuda.is_available():
+        return torch.device("cuda")
+    raise RuntimeError(f"Requested training device {requested!r} is unavailable")

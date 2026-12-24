@@ -1,0 +1,4 @@
+def whitespace_normalize(value: Any) -> str:
+    if value is None or (isinstance(value, float) and np.isnan(value)):
+        return ""
+    return WS_RE.sub(" ", str(value)).strip()

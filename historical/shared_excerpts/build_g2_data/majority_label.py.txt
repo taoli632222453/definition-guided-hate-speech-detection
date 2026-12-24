@@ -1,0 +1,4 @@
+def majority_label(labels: list[str]) -> str | None:
+    counts = Counter(labels)
+    label, count = counts.most_common(1)[0]
+    return label if count >= 2 else None

@@ -1,0 +1,19 @@
+def roc_auc_binary(labels: Sequence[int], class_1_probabilities: Sequence[float]) -> float:
+    gold = np.asarray(labels, dtype=np.int64)
+    scores = np.asarray(class_1_probabilities, dtype=np.float64)
+    _validate_probabilities(gold, scores)
+    positive = int(np.sum(gold == 1))
+    negative = int(np.sum(gold == 0))
+    if positive == 0 or negative == 0:
+        raise ValueError("ROC-AUC is undefined unless both classes are present")
+    order = np.argsort(scores, kind="mergesort")
+    ranks = np.empty(scores.size, dtype=np.float64)
+    start = 0
+    while start < scores.size:
+        end = start + 1
+        while end < scores.size and scores[order[end]] == scores[order[start]]:
+            end += 1
+        ranks[order[start:end]] = (start + 1 + end) / 2
+        start = end
+    rank_sum = float(np.sum(ranks[gold == 1]))
+    return (rank_sum - positive * (positive + 1) / 2) / (positive * negative)

@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "Please cite this release using the study title, contributor names and version-specific archival DOI when available."
+title: "Human-Rationale Supervision of Definition-Conditioned Token Scores for Hate Speech Detection: A Controlled Study on HateXplain with RoBERTa-base — Code and Aggregate Results"
+type: software
+authors:
+  - family-names: Li
+    given-names: Tao
+  - given-names: Deshinta Arrova
+    family-names: Dewi
+  - family-names: Fu
+    given-names: Yachao
+version: "1.0.0"
+date-released: "2026-12-24"

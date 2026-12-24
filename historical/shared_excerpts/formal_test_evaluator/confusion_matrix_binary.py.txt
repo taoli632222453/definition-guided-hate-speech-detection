@@ -1,0 +1,8 @@
+def confusion_matrix_binary(
+    predictions: Sequence[int], labels: Sequence[int]
+) -> list[list[int]]:
+    pred, gold = _validate_binary_vectors(predictions, labels)
+    return [
+        [int(np.sum((gold == 0) & (pred == 0))), int(np.sum((gold == 0) & (pred == 1)))],
+        [int(np.sum((gold == 1) & (pred == 0))), int(np.sum((gold == 1) & (pred == 1)))],
+    ]

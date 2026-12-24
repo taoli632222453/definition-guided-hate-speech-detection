@@ -1,0 +1,7 @@
+def roc_auc_from_probabilities(labels: torch.Tensor, probabilities: torch.Tensor) -> float:
+    _require_binary(labels, probabilities)
+    positives, negatives = labels == 1, labels == 0
+    if not bool(positives.any()) or not bool(negatives.any()):
+        raise ValueError("ROC-AUC requires both classes")
+    pos, neg = probabilities[positives], probabilities[negatives]
+    return float(((pos[:, None] > neg[None, :]).float() + .5 * (pos[:, None] == neg[None, :]).float()).mean())

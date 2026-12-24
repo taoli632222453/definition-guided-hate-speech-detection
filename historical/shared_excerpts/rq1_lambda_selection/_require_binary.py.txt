@@ -1,0 +1,7 @@
+def _require_binary(labels: torch.Tensor, probabilities: torch.Tensor) -> None:
+    if labels.ndim != 1 or probabilities.ndim != 1 or labels.shape != probabilities.shape or labels.numel() == 0:
+        raise ValueError("labels and probabilities must be equal non-empty vectors")
+    if not torch.all((labels == 0) | (labels == 1)):
+        raise ValueError("validation labels must be binary")
+    if not torch.isfinite(probabilities).all() or not torch.all((probabilities >= 0) & (probabilities <= 1)):
+        raise ValueError("probabilities must be finite values in [0,1]")

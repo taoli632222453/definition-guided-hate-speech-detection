@@ -1,0 +1,89 @@
+{
+  "dataset": "HateXplain",
+  "dataset_source": "https://github.com/hate-alert/HateXplain",
+  "backbone": "FacebookAI/roberta-base",
+  "revision": "e2da8e2f811d1448a5b465c236feacd80ffbac7b",
+  "partitions": {
+    "train": {
+      "n": 15350,
+      "hate": 4743,
+      "eligible": 4684
+    },
+    "validation": {
+      "n": 1922,
+      "hate": 593,
+      "eligible": 587
+    },
+    "test": {
+      "n": 1920,
+      "hate": 594,
+      "eligible": 587
+    }
+  },
+  "definition_bank": [
+    {
+      "dimension_id": "D1",
+      "canonical_name": "Group Targeting",
+      "canonical_definition": "The text targets a person or collective on the basis of membership in a social or identity-related group, where the group identity is material to the negative, hostile, derogatory, exclusionary, or harm-related meaning."
+    },
+    {
+      "dimension_id": "D2",
+      "canonical_name": "Degrading or Dehumanising Characterisation",
+      "canonical_definition": "The text characterises the targeted group or its members as inferior, subhuman, disgusting, contaminating, worthless, inherently defective, or otherwise fundamentally less worthy or less human."
+    },
+    {
+      "dimension_id": "D3",
+      "canonical_name": "Exclusion, Hostility, or Harm Endorsement",
+      "canonical_definition": "The text supports, encourages, justifies, or endorses exclusion, discrimination, denial of rights or participation, forced removal, hostility, intimidation, violence, or other harm toward a targeted group or its members."
+    }
+  ],
+  "development_seed": 42,
+  "reporting_seeds": [
+    101,
+    211,
+    307,
+    401,
+    509
+  ],
+  "training": {
+    "optimizer": "AdamW",
+    "betas": [
+      0.9,
+      0.999
+    ],
+    "epsilon": 1e-08,
+    "weight_decay": 0.01,
+    "learning_rate": 3e-05,
+    "warmup_ratio": 0.06,
+    "scheduler": "linear decay to zero",
+    "precision": "FP32",
+    "max_length": 256,
+    "batch_size": 16,
+    "gradient_accumulation_steps": 2,
+    "gradient_clip_max_norm": 1.0,
+    "epoch_ceiling": 10,
+    "early_stopping_patience": 2
+  },
+  "V1": {
+    "lambda_align": 0.3,
+    "evidence_loss": false,
+    "tau": 0.2
+  },
+  "V2": {
+    "lambda_align": 0.3,
+    "lambda_evi": 1.0,
+    "tau": 0.2
+  },
+  "CTRL-R": {
+    "lambda_rat": 1.0,
+    "tau": 0.4
+  },
+  "matched_budgets_percent": [
+    5,
+    10,
+    15,
+    20,
+    30,
+    50
+  ]
+}

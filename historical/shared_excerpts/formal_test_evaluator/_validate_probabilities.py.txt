@@ -1,0 +1,7 @@
+def _validate_probabilities(gold: np.ndarray, probabilities: np.ndarray) -> None:
+    if gold.ndim != 1 or probabilities.ndim != 1 or gold.shape != probabilities.shape:
+        raise ValueError("labels and probabilities must be equal-length vectors")
+    if gold.size == 0 or not np.isin(gold, (0, 1)).all():
+        raise ValueError("non-empty binary labels are required")
+    if not np.isfinite(probabilities).all() or np.any(probabilities < 0) or np.any(probabilities > 1):
+        raise ValueError("probabilities must be finite values in [0,1]")

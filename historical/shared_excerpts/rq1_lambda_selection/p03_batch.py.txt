@@ -1,0 +1,19 @@
+def p03_batch(metadata: Iterable[object], device: torch.device) -> tuple[torch.Tensor, torch.Tensor]:
+    """Tensorize frozen P03 metadata in fixed D1/D2/D3 order without imputing labels."""
+    targets, masks = [], []
+    for item in metadata:
+        row_targets, row_masks = [], []
+        for name in ("d1", "d2", "d3"):
+            mask = item[f"{name}_mask"]
+            if mask not in (0, 1, False, True):
+                raise ValueError("P03 mask must be 0/1")
+            value = item[name]
+            if value is not None and value not in (0, 1, 0.0, 1.0):
+                raise ValueError("P03 values must be 0/1 or null")
+            if bool(mask) and value not in (0, 1, 0.0, 1.0):
+                raise ValueError("supervised P03 values must be 0/1")
+            row_masks.append(bool(mask))
+            row_targets.append(0.0 if not mask else float(value))
+        targets.append(row_targets)
+        masks.append(row_masks)
+    return (torch.tensor(targets, dtype=torch.float32, device=device), torch.tensor(masks, dtype=torch.bool, device=device))

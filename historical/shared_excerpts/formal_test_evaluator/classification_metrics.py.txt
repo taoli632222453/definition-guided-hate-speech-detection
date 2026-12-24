@@ -1,0 +1,16 @@
+def classification_metrics(
+    predictions: Sequence[int], labels: Sequence[int]
+) -> dict[str, Any]:
+    pred, gold = _validate_binary_vectors(predictions, labels)
+    matrix = confusion_matrix_binary(pred, gold)
+    class_0 = _class_metrics(matrix, 0)
+    class_1 = _class_metrics(matrix, 1)
+    return {
+        "macro_f1": float((class_0["f1"] + class_1["f1"]) / 2),
+        "balanced_accuracy": float((class_0["recall"] + class_1["recall"]) / 2),
+        "precision": class_1["precision"],
+        "recall": class_1["recall"],
+        "accuracy": float(np.mean(pred == gold)),
+        "class_wise": {"0": class_0, "1": class_1},
+        "confusion_matrix": matrix,
+    }

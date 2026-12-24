@@ -1,0 +1,14 @@
+class TorchBestOnlyCheckpointStore:
+    """Future BEST_ONLY persistence; one path is overwritten on strict improvement."""
+    def __init__(self, path: Path) -> None:
+        self.path = path
+
+    def save_best(self, model: torch.nn.Module, identity: str) -> None:
+        self.path.parent.mkdir(parents=True, exist_ok=True)
+        torch.save({"identity": identity, "state_dict": model.state_dict()}, self.path)
+
+    def restore_best(self, model: torch.nn.Module, identity: str) -> None:
+        payload = torch.load(self.path, map_location="cpu", weights_only=True)
+        if payload["identity"] != identity:
+            raise RuntimeError("retained checkpoint identity does not match selected best")
+        model.load_state_dict(payload["state_dict"])

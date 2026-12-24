@@ -1,0 +1,5 @@
+def minimal_clean(value: Any) -> str:
+    text = whitespace_normalize(value)
+    text = URL_RE.sub("<URL>", text)
+    text = MENTION_RE.sub("<USER>", text)
+    return whitespace_normalize(text)

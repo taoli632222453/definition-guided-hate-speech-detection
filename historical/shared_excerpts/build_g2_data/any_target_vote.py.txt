@@ -1,0 +1,7 @@
+def any_target_vote(annotators: list[dict[str, Any]]) -> int:
+    votes = 0
+    for ann in annotators:
+        targets = set(ann.get("target") or [])
+        if any(t != "None" for t in targets):
+            votes += 1
+    return int(votes >= 2)

@@ -1,0 +1,11 @@
+def rationale_aggregate(tokens: list[str], rationales: list[list[int]]) -> tuple[list[int] | None, list[int] | None, bool, str | None]:
+    if not rationales:
+        return None, None, False, "no_rationale"
+    if any(len(r) != len(tokens) for r in rationales):
+        return None, None, False, "length_mismatch"
+    arr = np.asarray(rationales, dtype=int)
+    majority = (arr.sum(axis=0) >= 2).astype(int).tolist()
+    union = (arr.sum(axis=0) >= 1).astype(int).tolist()
+    eligible = len(rationales) >= 2 and any(majority)
+    reason = None if eligible else "no_majority_positive_token"
+    return majority, union, eligible, reason
