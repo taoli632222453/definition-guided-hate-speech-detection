@@ -1,0 +1,17 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+.env.*
+*.pt
+*.pth
+*.bin
+*.safetensors
+*.log
+data/
+artifacts/
+outputs/
+checkpoints/
+wandb/
+.cache/
+.DS_Store
